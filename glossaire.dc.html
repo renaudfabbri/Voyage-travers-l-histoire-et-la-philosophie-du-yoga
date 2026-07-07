@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F4F1EA; }
+  a { color: #3D566E; }
+  a:hover { color: #A8823C; }
+</style>
+</helmet>
+
+<div data-screen-label="Glossaire" style="font-family: 'Nunito Sans', sans-serif; color: #2E3F50; min-height: 100vh;">
+
+  <!-- Barre de navigation -->
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 28px; background: #FDFBF6; border-bottom: 1px solid #E3DCC9; position: sticky; top: 0; z-index: 10;">
+    <a href="menu.dc.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+      <img src="data:image/png;base64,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" alt="Le Refuge du Rishi" style="height: 54px; width: auto;">
+      <span style="font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: #2E3F50; line-height: 1.25;">Voyage à travers l'histoire<br>et la philosophie du yoga</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 700; flex-wrap: wrap;">
+      <a href="menu.dc.html" style="text-decoration: none;">Menu</a>
+      <span style="color: #C9BC9E;">·</span>
+      <a href="chapitre-1.dc.html" style="text-decoration: none;">I</a>
+      <a href="chapitre-2.dc.html" style="text-decoration: none;">II</a>
+      <a href="chapitre-3.dc.html" style="text-decoration: none;">III</a>
+      <a href="chapitre-4.dc.html" style="text-decoration: none;">IV</a>
+      <a href="chapitre-5.dc.html" style="text-decoration: none;">V</a>
+      <a href="chapitre-6.dc.html" style="text-decoration: none;">VI</a>
+      <span style="color: #C9BC9E;">·</span>
+      <a href="synthese.dc.html" style="text-decoration: none;">Synthèse</a>
+      <a href="glossaire.dc.html" style="text-decoration: none; color: #A8823C; border-bottom: 2px solid #E8A83E; padding-bottom: 2px;">Glossaire</a>
+      <a href="quiz-final.dc.html" style="text-decoration: none; color: #FDFBF6; background: #3D566E; padding: 7px 16px; border-radius: 999px;">Quiz final</a>
+    </div>
+  </div>
+
+  <div style="max-width: 980px; margin: 0 auto; padding: 40px 32px 90px 32px;">
+
+    <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 26px;">
+      <div style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #A8823C; font-weight: 800;">Vocabulaire du manuel</div>
+      <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 700; margin: 0; line-height: 1.1;">Glossaire</h1>
+      <p style="font-size: 16px; color: #5C6B7A; margin: 6px 0 0 0; line-height: 1.6;">Les termes sanskrits du manuel, d'<i>Advaita</i> à <i>yuga</i>. Tapez quelques lettres pour filtrer.</p>
+    </div>
+
+    <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Rechercher un terme ou une notion… (ex. : chakra, délivrance, Shakti)" style="font-family: 'Nunito Sans', sans-serif; width: 100%; box-sizing: border-box; font-size: 16px; padding: 14px 18px; border: 1.5px solid #D8CFBA; border-radius: 10px; background: #FDFBF6; color: #2E3F50; outline: none; margin-bottom: 30px;">
+
+    <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 26px;">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: #A8823C; border-bottom: 2px solid #E8A83E; padding-bottom: 4px;">{{ g.letter }}</div>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+              <div style="background: #FDFBF6; border: 1px solid #E3DCC9; border-radius: 10px; padding: 14px 20px; font-size: 15px; line-height: 1.65;">
+                <b style="color: #3D566E;">{{ it.t }}</b> — {{ it.d }}
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align: center; color: #8A8272; font-size: 16px; padding: 40px 0;">Aucun terme ne correspond à « {{ query }} ».</div>
+    </sc-if>
+
+    <!-- Navigation bas de page -->
+    <div style="display: flex; justify-content: space-between; margin-top: 48px; font-size: 15px; font-weight: 800;">
+      <a href="menu.dc.html" style="text-decoration: none;">← Retour au menu</a>
+      <a href="quiz-final.dc.html" style="text-decoration: none;">Quiz final de révision →</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { query: '' };
+
+  terms() {
+    return [
+      ['Advaita Vedânta', "interprétation non-dualiste du Vedânta, qui a trouvé son expression la plus claire chez Gaudapâda, Shankara et Sureshvara."],
+      ['Adhyâropa-apavâda', "méthode d'enseignement du Vedânta non-dualiste : attribuer au Brahman des caractéristiques temporaires pour écarter les idées fausses les plus grossières, puis nier ces caractéristiques — le Soi étant au-delà des mots et des dualités."],
+      ['Adhyâsa', "surimposition. La racine de la souffrance est l'ignorance (avidyâ) de notre vraie nature, qui rend possible la confusion entre le Soi véritable (Âtman) et le non-soi (le corps, les biens, les objets d'attachement…)."],
+      ['Ajâtivâda', "doctrine de la non-naissance. Selon les Kârikâs de Gaudapâda, tous les êtres sont non-nés (ajâti) puisque tout est un."],
+      ['Ânanta', "l'infini. Utilisé dans la littérature védântique pour se référer au Brahman."],
+      ['Antahkarana', "appareil psychique ou « organe interne » formé par l'intellect (buddhi), le mental (manas), le sens de l'ego (ahamkâra) et la conscience mémorielle (citta)."],
+      ['Apaurusheya', "d'origine non-humaine (se dit des Vedas)."],
+      ['Ashtânga-yoga', "le Yoga classique de Patanjali, à huit membres : yamas, niyamas, âsanas, prânâyâma, pratyâhâra, dhâranâ, dhyâna, samâdhi. Synonyme de Râja-yoga, « yoga royal »."],
+      ['Âshrama', "stade de vie : étudiant brahmanique (brahmacharya), maître de maison (grihastha), ermite (vanaprastha), renonçant (sannyâsa). Désigne aussi la demeure d'un saint et de ses disciples."],
+      ['Asparsha-yoga', "« yoga sans contact » : la forme suprême de yoga enseignée par Gaudapâda, simple saisie intuitive de l'Absolu."],
+      ['Asura', "les titans de la mythologie indienne, par opposition aux dieux (devas)."],
+      ['Âtman', "le Soi qui, selon l'Advaita Vedânta, n'est pas différent du Brahman."],
+      ['Avatâra', "« descente » divine. Les plus célèbres sont les dix incarnations majeures de Vishnu ; la dernière, Kalkî, viendra à la fin du kali-yuga inaugurer le nouvel âge d'or."],
+      ['Avidyâ', "ignorance ou nescience : c'est par elle que l'homme voit le multiple, « le nom et la forme », et non le Brahman."],
+      ['Âvyakta', "le non-manifesté, l'état du monde avant sa manifestation ; désigne aussi la prakriti dans le Sâmkhya."],
+      ['Âyurveda', "médecine traditionnelle indienne de type humoral, en lien profond avec le yoga tantrique et l'alchimie ; ses thérapies sont psychosomatiques autant que spirituelles."],
+      ['Bandha', "« ligature » : contraction devant accompagner le prânâyâma dans le Hatha-yoga."],
+      ['Bhagavân', "Seigneur (au féminin : Bhagavatî)."],
+      ['Bhakti', "dévotion. Une des grandes voies spirituelles, considérée comme particulièrement adaptée aux êtres du kali-yuga."],
+      ['Bhûta', "élément grossier (terre, eau, feu, air, éther), par opposition aux tanmâtras, les éléments subtils."],
+      ['Bîja', "germe, semence. Le mantra transmis par le guru est comparé à un germe que le disciple doit faire croître ; les bîja-mantras (Lam, Vam, Ram…) sont associés aux chakras."],
+      ['Brahmâ-loka', "paradis suprême auquel l'initié parvient au terme de la voie des dieux (deva-yâna), où il demeure jusqu'à la dissolution de l'univers (pralaya)."],
+      ['Brahman', "la Réalité divine, l'Absolu, l'Un sans second — sat, cit, ânanda (Être, Conscience, Béatitude). « Sans forme » (nirguna) ou manifesté sous une forme adorable (saguna), le Dieu personnel de la religion."],
+      ['Brâhmane', "membre de la caste sacerdotale."],
+      ['Buddhi', "intellect, faculté de discrimination."],
+      ['Chakra', "« roue » : centre spirituel de l'anatomie subtile. De bas en haut : mûlâdhâra, svâdhishthâna, manipûra, anâhata, visuddhi, âjnâ (l'œil de Shiva) et sahasrâra (la couronne)."],
+      ['Dakshinâchâra', "« voie de la main droite » : voie tantrique visant une intériorisation des expériences liées à l'éveil de la kundalinî, compatible avec les normes brahmaniques."],
+      ['Deva-bhûmi', "« la terre des dieux » (se dit de l'Inde)."],
+      ['Deva-yâna', "la « voie des dieux », parcourue après la mort par les adeptes de la connaissance qui n'ont pas atteint la Délivrance — par opposition à la voie des ancêtres (pitri-yâna)."],
+      ['Dîkshâ', "initiation : par un mantra, par le toucher, par la vue ou par la pensée/le silence (mauna-dîkshâ). À distinguer de l'upanayana, initiation socio-religieuse des trois castes supérieures."],
+      ['Ekâgratâ', "fixation de l'attention sur un point."],
+      ['Granthi', "« nœud » subtil. Par ordre ascendant : nœud de Brahmâ, de Vishnu et de Rudra (Shiva) — la kundalinî les rompt un à un en remontant."],
+      ['Guna', "tendance fondamentale de la Nature : sattva (élévation, pureté), rajas (expansion, agitation), tamas (inertie, obscurité)."],
+      ['Guru', "maître spirituel, initiateur. À distinguer de l'upaguru, transmetteur occasionnel — et parfois inconscient — d'un enseignement spirituel."],
+      ['Guru-paramparâ', "lignage de maîtres spirituels."],
+      ['Hatha-yoga', "« yoga de l'effort violent » : forcer la kundalinî à remonter par le canal central — unir symboliquement le soleil (ha) et la lune (tha). Transmis notamment par les nâtha-yogis."],
+      ['Hiranyagarbha', "le Principe créateur envisagé comme âme du monde ou matrice subtile de l'univers ; la tradition en fait l'origine du yoga."],
+      ['Indriya', "faculté, sens : facultés de connaissance (jnânendriyas) et facultés d'action (karmendriyas)."],
+      ['Îshtadevatâ', "déité d'élection — en général Shiva, Vishnu ou la Déesse."],
+      ['Îshvara', "le Seigneur, Dieu personnel. Ses trois aspects majeurs forment le Trimûrti : Brahmâ le créateur, Vishnu le protecteur, Shiva le destructeur — chacun avec sa parèdre (Shakti)."],
+      ['Îshvara-pranidhâna', "consécration ou dévotion au Seigneur."],
+      ['Jagat', "« ce qui est en mouvement » : le monde du devenir."],
+      ['Japa', "invocation, récitation méthodique d'un mantra."],
+      ['Jâti', "groupe endogame (ethnique, linguistique ou professionnel) se rattachant formellement à telle ou telle caste."],
+      ['Jîva', "âme individuelle transmigrante."],
+      ['Jîvan-mukti', "Délivrance en cette vie ; le délivré-vivant est un jîvan-mukta."],
+      ['Jnâna', "connaissance spirituelle ; le jnâni suit la voie de la connaissance."],
+      ['Kaivalya', "« isolement libérateur » : l'état ultime selon le Sâmkhya-Yoga."],
+      ['Kali-yuga', "le dernier âge, l'Âge Sombre de la cosmologie indienne."],
+      ['Kârikâ', "explications condensées d'un enseignement — ainsi les Kârikâs de Gaudapâda sur la Mândûkya-upanishad, commentées par Shankara."],
+      ['Karma', "action ou rite appelé à porter ses fruits en cette vie ou dans une autre."],
+      ['Klesha', "facteur de servitude : ego, attachement, aversion, peur de la mort."],
+      ['Kosha', "enveloppe du Soi. Cinq selon le Vedânta : alimentaire, vitale, mentale, intellectuelle et de béatitude — le Soi véritable est au-delà des cinq."],
+      ['Krama-mukti', "Délivrance par étapes ou par degrés, via la voie des dieux."],
+      ['Kriyâ-yoga', "discipline préparatoire à l'Ashtânga-yoga : ascèse (tapas), récitation (svâdhyâya), dévotion au Seigneur (Îshvara-pranidhâna)."],
+      ['Kshatriya', "membre de la caste des guerriers."],
+      ['Kshetra', "le « champ » (le monde), par opposition au connaisseur du champ (kshetrajna), le Soi."],
+      ['Kula', "famille, communauté d'initiés ; désigne aussi un des courants du Trika."],
+      ['Kundalinî', "la Shakti sous sa forme microcosmique, sommeillant dans le chakra de la racine (mûlâdhâra)."],
+      ['Laya', "dissolution, résorption. Le laya-yoga propose un retour à l'unité en inversant le processus de création."],
+      ['Linga', "représentation aniconique de Shiva — trop souvent réduite par les Occidentaux à un symbole phallique."],
+      ['Linga-deha', "corps subtil, synonyme de sûkshma-sharîra ; c'est lui (et non l'esprit) qui transmigre."],
+      ['Mahâbhârata', "grande épopée de l'affrontement entre Pândavas et Kauravas, où intervient Krishna ; la Bhagavad-gîtâ en est un épisode."],
+      ['Mahâvâkya', "« grande formule » upanishadique énonçant l'identité suprême de l'Âtman et du Brahman — la plus célèbre : Tat tvam asi."],
+      ['Manana', "réflexion : deuxième phase du yoga védântique de la connaissance."],
+      ['Manas', "le mental."],
+      ['Manonigraha', "contrôle du mental : la forme de yoga que Gaudapâda destine à ceux qui ne peuvent pratiquer l'Asparsha-yoga. Synonyme d'adhyâtma-yoga, de dhyâna-yoga ou de nididhyâsana."],
+      ['Mantra', "formule sacrée à invoquer dans la pratique. Parmi les plus célèbres : le monosyllabe Om, ou So'ham (« Je suis Lui »)."],
+      ['Manvantara', "âge de Manu, le législateur primordial ; on en compte en général quatorze par kalpa."],
+      ['Mârga', "voie spirituelle : connaissance (jnâna-mârga), dévotion (bhakti-mârga), action (karma-mârga). Pour Shankara, la bhakti relève du karma-mârga."],
+      ['Matha', "monastère védântin, dirigé par un pontife ou Shankarâchârya. Adi Shankara en aurait fondé quatre, aux quatre points cardinaux de l'Inde."],
+      ['Mâyâ', "pouvoir d'illusion de l'Îshvara, par lequel il fait advenir l'univers manifesté."],
+      ['Mleccha', "étranger, barbare. Les Occidentaux sont traditionnellement assimilés à des mlecchas ou à des kshatriyas déchus."],
+      ['Moksha', "Délivrance du cycle des morts et des renaissances (synonyme : nirvâna). En cette vie (jîvan-mukti), à la mort (videha-mukti) ou par degrés (krama-mukti)."],
+      ['Mudrâ', "« sceau » : technique combinant rétention du souffle et ligature, visant l'éveil de la kundalinî."],
+      ['Nâda', "sonorité : la kundalinî sous la forme du Verbe primordial ; son écoute intérieure est une pratique du laya-yoga."],
+      ['Nâdî', "canal subtil de l'anatomie occulte. Les trois principaux : idâ (lunaire), pingalâ (solaire) et sushumnâ, le canal central par lequel remonte la kundalinî éveillée."],
+      ['Nâdî-shodhana', "purification des nâdîs : technique de respiration alternée propre au Hatha-yoga."],
+      ['Nâma-rûpa', "« le nom et la forme » : ce que l'ignorance nous fait percevoir à la place du Brahman, essence de toute chose."],
+      ['Nâtha-sampradâya', "tradition des Nâthas (Matsyendranâtha, Gorakshanâtha), remontant au moins au 10ème siècle, qui transmet le Hatha-yoga traditionnel."],
+      ['Nididhyâsana', "« concentration profonde » : troisième phase du yoga védântique de la connaissance."],
+      ['Nirodha', "arrêt, suspension. Selon Patanjali, le yoga est la suspension des fluctuations du mental."],
+      ['Pâramârthika', "point de vue de la vérité ultime, par opposition à celui de la vérité empirique (vyâvahârika) : seul existe l'Un sans second."],
+      ['Paramâtman', "le suprême Soi."],
+      ['Pitri-yâna', "« voie des ancêtres », conduisant le défunt au royaume lunaire pour un séjour paradisiaque temporaire — par opposition au deva-yâna."],
+      ['Prakriti', "dans le Sâmkhya, la Nature universelle par opposition à l'Esprit (purusha). Synonyme : pradhâna."],
+      ['Pralaya', "dissolution de l'univers manifesté au terme d'un cycle cosmique majeur (« jour de Brahmâ » ou kalpa)."],
+      ['Prânâyâma', "contrôle du souffle (prâna) : un des huit membres du Yoga classique."],
+      ['Prârabdha-karma', "portion du karma qui a commencé à fructifier en cette vie — à distinguer du samcita-karma (accumulé) et de l'âgâmi-karma (à venir)."],
+      ['Pûjâ', "rituel adressé à une déité."],
+      ['Punar-janma', "transmigration, réincarnation, renaissance."],
+      ['Purâna', "texte de la smriti contenant les mythes et légendes associés à une divinité."],
+      ['Purusha', "dans les Vedas, l'Esprit universel, l'homme primordial ; dans le Sâmkhya, l'Esprit, la conscience individuelle, par opposition à la prakriti."],
+      ['Purushârtha', "les quatre buts de l'existence : kâma (désir), artha (richesse), dharma (devoir), moksha (Délivrance)."],
+      ['Rasashâstra', "littéralement « Écriture relevant du Mercure » : l'alchimie indienne."],
+      ['Rishi', "voyant primordial ayant « entendu » la Parole sacrée, le Veda."],
+      ['Sâdhanâ', "la pratique spirituelle en général."],
+      ['Sâkshin', "dans l'Advaita Vedânta, le suprême Soi comme témoin éternellement inaffecté par les transformations du mental et du monde."],
+      ['Samâdhi', "contemplation ou « enstase » (Eliade). Avec cognition (samprajnâta/savikalpa) ou sans cognition (asamprajnâta/nirvikalpa), où disparaît toute distinction entre connaisseur, connu et connaissance."],
+      ['Sâmkhya', "école cosmologique, un des six darshanas orthodoxes ; le Yoga de Patanjali repose largement sur sa vision du monde."],
+      ['Sampradâya', "tradition spirituelle."],
+      ['Samsâra', "le cycle des morts et des renaissances."],
+      ['Samskâra', "tendance latente développée par la répétition d'impressions psychiques (vâsanas) ; désigne aussi un rite de passage."],
+      ['Samyama', "les trois membres intérieurs du Yoga patanjalien : concentration, méditation et enstase."],
+      ['Sanâtana dharma', "la Loi pérenne, la Tradition primordiale : le nom que les hindous donnent à ce que nous appelons l'Hindouisme."],
+      ['Sannyâsin', "renonçant : le sannyâsa est le quatrième et dernier stade de vie. La répartition des ordres en dix groupes (Dashanâmîs) remonte traditionnellement à Shankara."],
+      ['Sat', "être, vérité, réalité."],
+      ['Satya-yuga', "l'âge d'or de la cosmologie hindoue."],
+      ['Shâkta', "dévot de la Déesse."],
+      ['Shakti', "parèdre d'un dieu ; l'énergie inhérente au Principe divin, l'Absolu sous son aspect de puissance."],
+      ['Shankarâchârya', "pontife à la tête d'un des quatre mathas fondés par Adi Shankara — parmi les plus hautes autorités de l'Hindouisme traditionnel."],
+      ['Sharîra', "corps. Le Sâmkhya distingue corps grossier (sthûla-sharîra) et corps subtil (sûkshma-sharîra) ; le Vedânta ajoute le corps causal (kârana-sharîra), en relation avec veille, rêve et sommeil profond."],
+      ['Shâstra', "écriture sainte en général."],
+      ['Shatkarma', "les six purgations du Hatha-yoga : dhauti (nettoyage interne), basti (lavement), neti (fil), trâtaka (fixation oculaire), nauli (tournoiement du ventre), kapâlabhâti (clarification de la tête)."],
+      ['Shishya', "disciple ayant reçu une initiation."],
+      ['Shravana', "écoute des textes ou de la parole du guru : première phase du yoga védântique de la connaissance."],
+      ['Shruti', "la Révélation, par opposition à la tradition simplement inspirée (smriti) : les quatre Vedas, en quatre couches — Samhitâs, Brâhmanas, Âranyakas, Upanishads."],
+      ['Shûdra', "la quatrième caste, celle des serviteurs."],
+      ['Siddha', "sage réalisé, dans la terminologie tantrique."],
+      ['Siddhi', "« accomplissement » : pouvoir préternaturel développé au cours de la sâdhanâ, qui revêt un caractère de tentation. Synonyme : vibhûti."],
+      ['Smriti', "la tradition d'origine humaine : Dharma-shâstras, épopées et Purânas."],
+      ['Sûtra', "recueil d'énoncés mnémotechniques formant la base doctrinale d'une école, nécessitant un commentaire (bhâshya) pour être intelligible."],
+      ['Svarga', "paradis — nécessairement transitoire dans la perspective indienne, à la différence du moksha, définitif."],
+      ['Tanmâtra', "élément subtil, l'une des cinq qualités sensibles (sonore, tangible, visible, sapide, olfactive) — à distinguer des éléments grossiers (bhûtas)."],
+      ['Tantra', "ensemble de textes et de disciplines initiatiques, parfois présentés comme un cinquième Veda, où le symbolisme du féminin (la Shakti) joue un rôle central — révélation adaptée à l'homme déchu du kali-yuga."],
+      ['Tantrika', "adepte du Tantrisme."],
+      ['Tattva', "principe, niveau de réalité, hypostase — 25 dans le Sâmkhya, 36 dans le Trika."],
+      ['Tat tvam asi', "« Tu es Cela » (Chândogya-upanishad) : le plus célèbre des mahâvâkyas, énonçant l'identité suprême du soi individuel (tvam) et de l'Absolu (tat)."],
+      ['Trika', "le Shivaïsme du Cachemire : la triade Shiva, Shakti et l'individu (anu) — ou désir (icchâ), connaissance (jnâna) et action (kriyâ)."],
+      ['Turîya', "le « quatrième » (Mândûkya-upanishad) : l'Âtman au-delà des trois états de veille, de rêve et de sommeil profond."],
+      ['Upadesha', "instruction pour la pratique spirituelle, transmise par un guru."],
+      ['Upanishad', "la dernière portion, la plus métaphysique, des Vedas ; une dizaine d'Upanishads majeures."],
+      ['Upâsana', "méditation sur une déité douée de forme, ou impliquant un effort d'imagination, en vue de purifier le mental — par opposition à nididhyâsana, effort pour réaliser des vérités métaphysiques."],
+      ['Upavedâs', "les arts traditionnels : âyurveda (médecine), dhanurveda (archerie), gandharvaveda (musique et danse), sthâpatyaveda (architecture)."],
+      ['Vairâgya', "détachement."],
+      ['Vaishya', "la troisième caste, celle des marchands."],
+      ['Vâmâchâra', "« voie de la main gauche » : voie tantrique associée aux « cinq M » (panchamakâra) — viande, poisson, alcool, céréales séchées et union sexuelle hors mariage."],
+      ['Varna', "litt. « couleur » : la caste. Quatre varnas : brâhmanes, kshatriyas, vaishyas, shûdras ; les trois premiers, initiés par l'upanayana, sont les « deux-fois-nés » (dvijâs)."],
+      ['Veda', "la connaissance primordiale, qui se remanifeste aux rishis au début de chaque cycle. Quatre Vedas : Rig, Yajur, Sâma, Atharva."],
+      ['Vedânta', "« la fin des Vedas » : darshana correspondant à l'herméneutique métaphysique des Upanishads et de la Gîtâ. Écoles non-dualiste (Shankara), semi-dualiste (Râmânujâ), dualiste (Madhva)."],
+      ['Vedângas', "les « membres auxiliaires » des Vedas : phonétique, science des rites, étymologie, grammaire, métrique, astrologie."],
+      ['Vichâra', "réflexion, investigation — au cœur du « Qui suis-je ? » de Ramana Maharshi."],
+      ['Videha-mukti', "Délivrance au moment de la mort."],
+      ['Vidyâ', "1) méditation (au sens d'upâsana) ; 2) connaissance libératrice du Brahman (par opposition à l'avidyâ)."],
+      ['Vinyâsa', "forme de yoga fondée sur un enchaînement rapide de postures, développée par Krishnamacharya au service du mahârâja de Mysore."],
+      ['Viniyoga', "forme de yoga postural moins acrobatique et plus individualisée, conçue par Krishnamacharya après son installation à Madras."],
+      ['Viveka', "discrimination."],
+      ['Vritti', "mouvement de la pensée : concept à la base de la psychologie du yoga."],
+      ['Vyâvahârika', "point de vue de la vérité empirique, qui tient pour acquise la réalité du monde de la dualité — par opposition au pâramârthika."],
+      ['Yantra', "diagramme symbolique. Le plus célèbre : le Shrî-chakra ou Shrî-yantra, de la tradition de la Shrî-vidyâ."],
+      ['Yoga', "un des six darshanas. Chez Patanjali : l'arrêt des fluctuations du mental ; ailleurs : l'union du soi individuel et du Brahman. Multiples formes : connaissance, dévotion, action, yogas tantriques…"],
+      ['Yuga', "âge cosmique. Quatre yugas — satya, tretâ, dvâpara, kali — de plus en plus courts et décadents, forment un mahâyuga ; nous sommes dans le kali-yuga."]
+    ];
+  }
+
+  renderVals() {
+    const q = this.state.query.trim().toLowerCase();
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const nq = q ? norm(q) : '';
+    const filtered = this.terms().filter(([t, d]) => !nq || norm(t).includes(nq) || norm(d).includes(nq));
+    const groups = [];
+    let current = null;
+    for (const [t, d] of filtered) {
+      const letter = norm(t).charAt(0).toUpperCase();
+      if (!current || current.letter !== letter) {
+        current = { letter, items: [] };
+        groups.push(current);
+      }
+      current.items.push({ t, d });
+    }
+    return {
+      query: this.state.query,
+      onQuery: e => this.setState({ query: e.target.value }),
+      groups,
+      hasResults: groups.length > 0,
+      noResults: groups.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

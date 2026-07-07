@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F4F1EA; }
+  a { color: #3D566E; }
+  a:hover { color: #A8823C; }
+</style>
+</helmet>
+
+<div data-screen-label="Quiz final" style="font-family: 'Nunito Sans', sans-serif; color: #2E3F50; min-height: 100vh;">
+
+  <!-- Barre de navigation -->
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 28px; background: #FDFBF6; border-bottom: 1px solid #E3DCC9; position: sticky; top: 0; z-index: 10;">
+    <a href="menu.dc.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+      <img src="data:image/png;base64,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" alt="Le Refuge du Rishi" style="height: 54px; width: auto;">
+      <span style="font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: #2E3F50; line-height: 1.25;">Voyage à travers l'histoire<br>et la philosophie du yoga</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 700; flex-wrap: wrap;">
+      <a href="menu.dc.html" style="text-decoration: none;">Menu</a>
+      <span style="color: #C9BC9E;">·</span>
+      <a href="chapitre-1.dc.html" style="text-decoration: none;">I</a>
+      <a href="chapitre-2.dc.html" style="text-decoration: none;">II</a>
+      <a href="chapitre-3.dc.html" style="text-decoration: none;">III</a>
+      <a href="chapitre-4.dc.html" style="text-decoration: none;">IV</a>
+      <a href="chapitre-5.dc.html" style="text-decoration: none;">V</a>
+      <a href="chapitre-6.dc.html" style="text-decoration: none;">VI</a>
+      <span style="color: #C9BC9E;">·</span>
+      <a href="synthese.dc.html" style="text-decoration: none;">Synthèse</a>
+      <a href="glossaire.dc.html" style="text-decoration: none;">Glossaire</a>
+      <a href="quiz-final.dc.html" style="text-decoration: none; color: #2E3F50; background: #E8A83E; padding: 7px 16px; border-radius: 999px;">Quiz final</a>
+    </div>
+  </div>
+
+  <div style="max-width: 900px; margin: 0 auto; padding: 40px 32px 90px 32px;">
+
+    <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 30px;">
+      <div style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #A8823C; font-weight: 800;">L'épreuve complète · 20 questions</div>
+      <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 700; margin: 0; line-height: 1.1;">Quiz final de révision</h1>
+      <p style="font-size: 16px; color: #5C6B7A; margin: 6px 0 0 0; line-height: 1.6; max-width: 680px;">Du sanâtana dharma au yoga dans la modernité : les vingt questions couvrent les six chapitres du manuel. Relisez le <a href="synthese.dc.html">tableau de synthèse</a> avant de vous lancer.</p>
+    </div>
+
+    <dc-import name="Quiz" quiz-title="Quiz final — Voyage à travers l'histoire et la philosophie du yoga" questions="{{ questions }}" hint-size="100%,560px"></dc-import>
+
+    <!-- Navigation bas de page -->
+    <div style="display: flex; justify-content: space-between; margin-top: 48px; font-size: 15px; font-weight: 800;">
+      <a href="menu.dc.html" style="text-decoration: none;">← Retour au menu</a>
+      <a href="glossaire.dc.html" style="text-decoration: none;">Consulter le glossaire →</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      questions: [
+        {
+          q: "Chacun des quatre Vedas se décompose en quatre couches de textes. Lesquelles, dans l'ordre ?",
+          choices: [
+            "Samhitâs, Brâhmanas, Âranyakas, Upanishads",
+            "Samhitâs, Purânas, Âranyakas, Upanishads",
+            "Upanishads, Brâhmanas, Samhitâs, Âranyakas",
+            "Samhitâs, Brâhmanas, Upanishads, Vedângas"
+          ],
+          explain: "Hymnes, textes ritualistes, textes forestiers, textes métaphysiques : des rites vers la connaissance. Les Purânas relèvent de la smriti et les vedângas sont des sciences auxiliaires, hors du corpus révélé."
+        },
+        {
+          q: "De quels dieux le Trimûrti est-il formé — et quelle grande divinité n'en fait pas partie ?",
+          choices: [
+            "Brahmâ, Vishnu et Shiva ; la Déesse (Mahâdevî) n'en fait pas partie",
+            "Vishnu, Shiva et la Déesse ; Brahmâ n'en fait pas partie",
+            "Indra, Varuna et Mitra ; Shiva n'en fait pas partie",
+            "Brahmâ, Vishnu et Ganesha ; Shiva n'en fait pas partie"
+          ],
+          explain: "Créateur, protecteur, destructeur. La Grande Déesse, objet de dévotion dans le Shaktisme et centrale dans le Tantrisme, reste extérieure à la triade. Indra, Varuna et Mitra appartiennent au vieux panthéon védique."
+        },
+        {
+          q: "Comment se succèdent les quatre âges de la cosmologie hindoue ?",
+          choices: [
+            "Satya, tretâ, dvâpara, kali : chaque âge est plus court et plus décadent que le précédent",
+            "Kali, dvâpara, tretâ, satya : l'humanité progresse vers l'âge d'or",
+            "Satya, dvâpara, tretâ, kali : l'ordre alterne entre âges fastes et néfastes",
+            "Les quatre âges ont une durée égale et se répètent sans hiérarchie"
+          ],
+          explain: "Or, argent, bronze, fer — comme chez les Grecs : l'histoire est une chute, non un progrès. Quatre yugas forment un mahâyuga ; nous sommes dans le kali-yuga."
+        },
+        {
+          q: "Quelle différence essentielle sépare le svarga (paradis) du moksha ?",
+          choices: [
+            "Le svarga, gagné par les rites, est transitoire ; le moksha, la Délivrance, est définitif",
+            "Le svarga est réservé aux brahmanes, le moksha aux kshatriyas",
+            "Le svarga s'atteint en cette vie, le moksha seulement après la mort",
+            "Aucune : ce sont deux noms du même état"
+          ],
+          explain: "Les mérites rituels s'épuisent — c'est précisément cette angoisse qui poussa les futurs yogis dans les forêts, en quête d'une victoire définitive sur la mort. Le moksha peut au contraire s'atteindre dès cette vie (jîvan-mukti)."
+        },
+        {
+          q: "À quoi sert le karma-yoga selon la Bhagavad-gîtâ ?",
+          choices: [
+            "À purifier le mental en vue de la contemplation, par l'action accomplie sans attachement à ses fruits",
+            "À accumuler les mérites nécessaires pour renaître brahmane",
+            "À obtenir la Délivrance immédiatement, sans passer par la connaissance",
+            "À maintenir la santé du corps pour supporter la méditation"
+          ],
+          explain: "L'action désintéressée, l'esprit tourné vers Dieu — incluant méditations (upâsanas) et dévotion (bhakti) selon Shankara — prépare à la voie de la connaissance ; elle ne délivre pas par elle-même."
+        },
+        {
+          q: "Quel terme Mircea Eliade a-t-il forgé pour décrire le samâdhi du yogi ?",
+          choices: [
+            "L'« enstase » : une plongée au plus profond de soi-même",
+            "L'« extase » : une sortie hors de soi vers les mondes invisibles",
+            "La « transe » : un état de possession contrôlée",
+            "L'« hypnose » : une suggestion dirigée par le maître"
+          ],
+          explain: "À l'inverse de l'extase du chamane, qui sort de lui-même pour rencontrer des entités, le yogi suspend le mental et repose en lui-même — argument clé contre la filiation chamanique du yoga."
+        },
+        {
+          q: "Lesquelles de ces Upanishads comptent parmi les « Upanishads du yoga » ?",
+          choices: [
+            "La Katha, la Shvetâshvatara et la Maitrî",
+            "La Chândogya, la Brihadâranyaka et l'Îsha",
+            "La Taittirîya, l'Aitareya et la Kena",
+            "La Mundaka, la Prashna et la Mândûkya"
+          ],
+          explain: "La Katha contient la première occurrence historique du mot yoga ; la Shvetâshvatara décrit le contrôle du souffle ; la Maitrî expose un yoga à six branches annonçant Patanjali."
+        },
+        {
+          q: "Dans l'Ashtânga-yoga, quels membres suivent le retrait des sens (pratyâhâra) ?",
+          choices: [
+            "Dhâranâ, dhyâna et samâdhi — les trois membres intérieurs",
+            "Yamas, niyamas et âsanas — les fondations éthiques",
+            "Prânâyâma, mudrâs et bandhas — les techniques du souffle",
+            "Tapas, svâdhyâya et Îshvara-pranidhâna — le Kriyâ-yoga"
+          ],
+          explain: "Fixation de l'attention, méditation, absorption : trois degrés d'une même concentration, formant le samyama. Mudrâs et bandhas appartiennent au Hatha-yoga, très postérieur ; le Kriyâ-yoga est préparatoire."
+        },
+        {
+          q: "Comment le Sâmkhya décrit-il la relation entre purusha et prakriti ?",
+          choices: [
+            "Une coopération : tel un aimant, l'Esprit met en mouvement la Nature par sa seule présence",
+            "Une guerre : l'Esprit doit vaincre et détruire la Nature",
+            "Une identité : purusha et prakriti sont deux noms de la même réalité",
+            "Une création : le purusha fabrique la prakriti au début de chaque cycle"
+          ],
+          explain: "Le purusha reste éternellement immobile et inaffecté ; la prakriti, inconsciente, produit l'univers. Boiteux et aveugle coopèrent — comme la vache nourrit son veau, la Nature œuvre secrètement à la libération de l'Esprit."
+        },
+        {
+          q: "Associez correctement les trois gunas à leurs tendances :",
+          choices: [
+            "Sattva : élévation et pureté · rajas : expansion et agitation · tamas : inertie et obscurité",
+            "Sattva : expansion · rajas : inertie · tamas : élévation",
+            "Sattva : inertie · rajas : pureté · tamas : agitation",
+            "Sattva : destruction · rajas : conservation · tamas : création"
+          ],
+          explain: "Sattva prédomine chez les dieux, rajas chez les humains, tamas chez les animaux et les choses. La rupture de leur équilibre, sous l'influence du purusha, déclenche la manifestation des 25 tattvas."
+        },
+        {
+          q: "Quelle double différence sépare le Yoga de Patanjali du Sâmkhya classique ?",
+          choices: [
+            "Le Yoga est théiste et exige la maîtrise du mental ; le Sâmkhya est athée et mise sur la seule discrimination intellectuelle",
+            "Le Yoga est athée et pratique ; le Sâmkhya est théiste et rituel",
+            "Le Yoga est moniste ; le Sâmkhya est dualiste",
+            "Le Yoga rejette les gunas ; le Sâmkhya les accepte"
+          ],
+          explain: "Les deux écoles jumelles partagent le même dualisme purusha/prakriti — mais le Yoga admet un Îshvara (purusha éternellement délivré, non créateur) et juge la théorie insuffisante sans discipline du mental."
+        },
+        {
+          q: "Dans le mahâvâkya « Tat tvam asi », que désignent respectivement tvam et tat ?",
+          choices: [
+            "L'individu limité par l'espace et le temps — et le Brahman infini, Être-Conscience-Béatitude",
+            "Le corps grossier — et le corps subtil qui transmigre",
+            "Le disciple — et son maître spirituel",
+            "L'âme individuelle — et la Nature universelle"
+          ],
+          explain: "« Tu es Cela » : l'ignorance seule nous fait oublier l'identité de notre Soi le plus intérieur (Âtman) avec l'Absolu. Le yoga de la connaissance ne vise qu'à ce ressouvenir."
+        },
+        {
+          q: "Quelle est la différence entre le moksha védântique et le kaivalya du Sâmkhya-Yoga ?",
+          choices: [
+            "Le moksha est un retour à l'unité ; dans le kaivalya, le purusha s'isole de la prakriti sans s'identifier à elle",
+            "Le moksha s'obtient par les rites, le kaivalya par la grâce divine",
+            "Le kaivalya est définitif, le moksha temporaire",
+            "Le moksha concerne les dieux, le kaivalya les hommes"
+          ],
+          explain: "Prise de conscience de l'identité Âtman-Brahman d'un côté ; « isolement libérateur » d'un purusha parmi d'autres, dans un monde qui continue d'exister, de l'autre. Deux conceptions du salut irréductibles."
+        },
+        {
+          q: "Que signifie nâma-rûpa (« le nom et la forme ») dans l'Advaita Vedânta ?",
+          choices: [
+            "Ce que l'ignorance surimpose au Brahman : le monde n'est que le Brahman revêtu du nom et de la forme",
+            "Les deux premiers tattvas issus de la prakriti",
+            "Le rituel de nomination de l'enfant chez les deux-fois-nés",
+            "La méthode de méditation sur le nom de la déité d'élection"
+          ],
+          explain: "Comme le vase n'est que de l'argile façonnée (Chândogya-upanishad), la multiplicité perçue n'est que le Brahman vu à travers l'avidyâ. La réalisation dissipe cette surimposition."
+        },
+        {
+          q: "Qu'est-ce que la kundalinî et comment l'éveiller ?",
+          choices: [
+            "La Shakti sous sa forme microcosmique, endormie dans le mûlâdhâra ; on l'éveille par le mantra-yoga ou le Hatha-yoga pour qu'elle rejoigne Shiva au sahasrâra",
+            "L'âme individuelle logée dans le cœur ; on l'éveille par l'étude des Écritures",
+            "Le souffle vital circulant dans idâ et pingalâ ; on l'éveille par les postures inversées",
+            "La mémoire des vies antérieures ; on l'éveille par le jeûne prolongé"
+          ],
+          explain: "La « Mère des mondes » remonte par le canal central (sushumnâ) en tranchant les trois granthis. L'éveil exige un maître qualifié — les mésaventures de Gopikrishna rappellent les dangers d'un éveil accidentel."
+        },
+        {
+          q: "Que sont exactement les chakras dans la perspective tantrique ?",
+          choices: [
+            "Des centres du corps subtil, correspondant aussi à des degrés de la manifestation universelle — surtout pas des organes anatomiques",
+            "Des plexus nerveux identifiés par la médecine âyurvédique",
+            "Des points d'acupuncture communs à l'Inde et à la Chine",
+            "Des zones du cerveau activées par la méditation"
+          ],
+          explain: "Les « roues » relèvent de l'anatomie subtile et du réseau de correspondances macrocosme-microcosme. Les interprétations anatomiques ou matérialistes sont précisément les lectures réductionnistes que le manuel écarte."
+        },
+        {
+          q: "Qu'est-ce qui caractérise la voie tantrique de la « main droite » (dakshinâchâra) ?",
+          choices: [
+            "Une sublimation des expériences esthétiques et affectives, compatible avec les normes brahmaniques",
+            "Le recours rituel aux « cinq M » et à la transgression des tabous",
+            "Le rejet de toute pratique corporelle au profit de la seule métaphysique",
+            "L'abandon du culte de la Déesse au profit de celui de Vishnu"
+          ],
+          explain: "C'est la voie la plus répandue du Tantrisme. Les « cinq M » caractérisent la main gauche (vâmâchâra) — minoritaire, et dont la transgression n'existe surtout qu'aux yeux des non-initiés."
+        },
+        {
+          q: "Quel rôle Krishnamacharya a-t-il joué dans l'histoire du yoga ?",
+          choices: [
+            "Figure centrale de l'invention du yoga postural : son Vinyâsa, créé à Mysore, a changé l'image d'un Hatha-yoga dégradé",
+            "Il a restauré le Hatha-yoga traditionnel des Nâthas dans son intégralité, shatkarma compris",
+            "Il a introduit le Vedânta de Shankara auprès du grand public occidental",
+            "Il a fondé les quatre grands monastères du yoga moderne"
+          ],
+          explain: "Créé pour les jeunes kshatriyas du mahârâja, popularisé par le cinéma, transmis par Iyengar, Pattabhi Jois et Indra Devi — un yoga essentiellement postural, mêlé d'arts martiaux, loin de la sagesse des rishis. Le néo-Vedânta occidental doit davantage à Vivekânanda."
+        },
+        {
+          q: "Qu'appelle-t-on « néo-Vedânta » ?",
+          choices: [
+            "La forme très simplifiée de Vedânta popularisée en Occident par Vivekânanda, notamment au Parlement des Religions de Chicago (1893)",
+            "Le commentaire de Shankara sur les Brahma-sûtras",
+            "L'école dualiste fondée par Madhva au 13ème siècle",
+            "La renaissance du Shivaïsme du Cachemire au 20ème siècle"
+          ],
+          explain: "Marqué par l'œcuménisme de Ramakrishna, diffusé par la Ramakrishna Mission, le néo-Vedânta propose une lecture rationnelle et scientifique qui gomme notamment les différences entre Vedânta et Yoga de Patanjali."
+        },
+        {
+          q: "Par quels deux processus le manuel décrit-il l'évolution du yoga en Occident sur la longue durée ?",
+          choices: [
+            "Une sécularisation (mise entre parenthèses du religieux) et une psychologisation (viser le bien-être, non le moksha)",
+            "Une sanskritisation (retour aux textes) et une ritualisation croissante",
+            "Une médicalisation imposée par l'État et une interdiction progressive",
+            "Une aristocratisation (pratique d'élite) et une désoccidentalisation"
+          ],
+          explain: "Rendre le yoga acceptable au plus large public, c'est en gommer la finalité traditionnelle : la Délivrance. Reste que le yoga postural peut, dans certains cas, devenir la porte d'entrée d'une authentique recherche spirituelle."
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

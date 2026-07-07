@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body { margin: 0; background: #F4F1EA; }
+</style>
+</helmet>
+<div style="font-family: 'Nunito Sans', sans-serif; color: #2E3F50; background: #FDFBF6; border: 1px solid #E3DCC9; border-radius: 14px; padding: 32px 36px; box-shadow: 0 2px 12px rgba(46,63,80,0.06);">
+
+  <!-- Étape 1 : identification -->
+  <sc-if value="{{ showIntro }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #A8823C; font-weight: 800;">Quiz · {{ nbQuestions }} questions</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700;">{{ titre }}</div>
+        <div style="font-size: 15px; color: #5C6B7A;">Identifiez-vous pour commencer. Vos résultats seront transmis automatiquement à votre formateur.</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: #3D566E;">Nom
+          <input value="{{ nom }}" onChange="{{ onNom }}" placeholder="Votre nom" style="font-family: 'Nunito Sans', sans-serif; font-size: 15px; padding: 10px 12px; border: 1px solid #D8CFBA; border-radius: 8px; background: #FFFFFF; color: #2E3F50; outline: none;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: #3D566E;">Prénom
+          <input value="{{ prenom }}" onChange="{{ onPrenom }}" placeholder="Votre prénom" style="font-family: 'Nunito Sans', sans-serif; font-size: 15px; padding: 10px 12px; border: 1px solid #D8CFBA; border-radius: 8px; background: #FFFFFF; color: #2E3F50; outline: none;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: #3D566E;">Groupe
+          <input value="{{ groupe }}" onChange="{{ onGroupe }}" placeholder="Votre groupe" style="font-family: 'Nunito Sans', sans-serif; font-size: 15px; padding: 10px 12px; border: 1px solid #D8CFBA; border-radius: 8px; background: #FFFFFF; color: #2E3F50; outline: none;">
+        </label>
+      </div>
+      <sc-if value="{{ introError }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 14px; color: #A6413A; font-weight: 700;">{{ introError }}</div>
+      </sc-if>
+      <div>
+        <button onClick="{{ onStart }}" style="font-family: 'Nunito Sans', sans-serif; font-size: 16px; font-weight: 800; color: #FDFBF6; background: #3D566E; border: none; border-radius: 999px; padding: 13px 34px; cursor: pointer;" style-hover="background: #2E4256;">Commencer le quiz</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- Étape 2 : questions -->
+  <sc-if value="{{ showQuiz }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <div style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #A8823C; font-weight: 800;">{{ progressText }}</div>
+          <div style="font-size: 13px; color: #5C6B7A; font-weight: 700;">{{ scoreLive }}</div>
+        </div>
+        <div style="height: 6px; background: #EAE3D2; border-radius: 999px; overflow: hidden;">
+          <div style="height: 100%; background: #E8A83E; border-radius: 999px; width: {{ progressPct }};"></div>
+        </div>
+      </div>
+      <div style="font-size: 19px; font-weight: 800; line-height: 1.5;">{{ questionText }}</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <sc-for list="{{ displayChoices }}" as="c" hint-placeholder-count="4">
+          <button onClick="{{ c.onPick }}" style="{{ c.style }}" style-hover="{{ c.hoverStyle }}">
+            <span style="flex: 1; text-align: left;">{{ c.label }}</span>
+            <span style="font-size: 17px; font-weight: 800; flex-shrink: 0;">{{ c.mark }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ showExplain }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #F4EFE2; border-left: 4px solid #E8A83E; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 15px; line-height: 1.6;">
+          <b>{{ verdict }}</b> {{ explainText }}
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button onClick="{{ onNext }}" style="font-family: 'Nunito Sans', sans-serif; font-size: 15px; font-weight: 800; color: #FDFBF6; background: #3D566E; border: none; border-radius: 999px; padding: 11px 28px; cursor: pointer;" style-hover="background: #2E4256;">{{ nextLabel }}</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- Étape 3 : résultat -->
+  <sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center;">
+      <div style="font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #A8823C; font-weight: 800;">Résultat · {{ titre }}</div>
+      <div style="width: 130px; height: 130px; border-radius: 50%; border: 6px solid #E8A83E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0px;">
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 700; line-height: 1;">{{ scoreText }}</div>
+        <div style="font-size: 12px; color: #5C6B7A; font-weight: 700;">bonnes réponses</div>
+      </div>
+      <div style="font-size: 16px; line-height: 1.6; max-width: 520px;">{{ doneMessage }}</div>
+      <div style="font-size: 14px; color: #5C6B7A; font-weight: 700;">{{ sendMsg }}</div>
+      <sc-if value="{{ hasMissed }}" hint-placeholder-val="{{ false }}">
+        <div style="width: 100%; text-align: left; display: flex; flex-direction: column; gap: 10px; background: #F4EFE2; border-radius: 10px; padding: 18px 22px;">
+          <div style="font-weight: 800; font-size: 15px; color: #3D566E;">À revoir :</div>
+          <sc-for list="{{ missedList }}" as="m" hint-placeholder-count="2">
+            <div style="font-size: 14.5px; line-height: 1.55;">
+              <span style="color: #A6413A; font-weight: 800;">✘</span> {{ m.q }}<br>
+              <span style="color: #3D566E;"><b>Réponse attendue :</b> {{ m.correct }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <button onClick="{{ onRestart }}" style="font-family: 'Nunito Sans', sans-serif; font-size: 15px; font-weight: 800; color: #3D566E; background: transparent; border: 2px solid #3D566E; border-radius: 999px; padding: 11px 28px; cursor: pointer;" style-hover="background: #3D566E; color: #FDFBF6;">Recommencer (nouvel ordre)</button>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 760, &quot;height&quot;: 620}, &quot;quizTitle&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Quiz du chapitre&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;questions&quot;: {&quot;editor&quot;: null, &quot;default&quot;: [], &quot;tsType&quot;: &quot;{q: string, choices: string[], explain: string}[]&quot;}, &quot;endpoint&quot;: {&quot;editor&quot;: null, &quot;default&quot;: &quot;https://formspree.io/f/maqgkplg&quot;, &quot;tsType&quot;: &quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    step: 'intro', nom: '', prenom: '', groupe: '', introError: '',
+    qs: [], idx: 0, picked: null, score: 0, details: [],
+    sendState: 'idle'
+  };
+
+  componentDidMount() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('vhpy-identite') || 'null');
+      if (saved) this.setState({ nom: saved.nom || '', prenom: saved.prenom || '', groupe: saved.groupe || '' });
+    } catch (e) {}
+  }
+
+  shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  buildQs() {
+    const src = this.props.questions || [];
+    return src.map(q => {
+      const idxs = this.shuffle(q.choices.map((_, i) => i));
+      return {
+        q: q.q,
+        explain: q.explain,
+        choices: idxs.map(i => q.choices[i]),
+        correctIndex: idxs.indexOf(0)
+      };
+    });
+  }
+
+  start = () => {
+    const { nom, prenom, groupe } = this.state;
+    if (!nom.trim() || !prenom.trim() || !groupe.trim()) {
+      this.setState({ introError: 'Merci de renseigner votre nom, votre prénom et votre groupe.' });
+      return;
+    }
+    try { localStorage.setItem('vhpy-identite', JSON.stringify({ nom: nom.trim(), prenom: prenom.trim(), groupe: groupe.trim() })); } catch (e) {}
+    this.setState({ step: 'quiz', qs: this.buildQs(), idx: 0, picked: null, score: 0, details: [], introError: '', sendState: 'idle' });
+  };
+
+  pick(i) {
+    if (this.state.picked !== null) return;
+    const q = this.state.qs[this.state.idx];
+    const ok = i === q.correctIndex;
+    this.setState(s => ({
+      picked: i,
+      score: s.score + (ok ? 1 : 0),
+      details: s.details.concat([{ q: q.q, ok, chosen: q.choices[i], correct: q.choices[q.correctIndex] }])
+    }));
+  }
+
+  next = () => {
+    const { idx, qs } = this.state;
+    if (idx + 1 < qs.length) {
+      this.setState({ idx: idx + 1, picked: null });
+    } else {
+      this.setState({ step: 'done' });
+      this.send();
+    }
+  };
+
+  send() {
+    const { nom, prenom, groupe, score, qs, details } = this.state;
+    const titre = this.props.quizTitle ?? 'Quiz';
+    try {
+      const map = JSON.parse(localStorage.getItem('vhpy-resultats') || '{}');
+      map[titre] = { score: score, total: qs.length, date: new Date().toISOString() };
+      localStorage.setItem('vhpy-resultats', JSON.stringify(map));
+    } catch (e) {}
+    this.setState({ sendState: 'sending' });
+    const detail = details.map((d, i) =>
+      'Q' + (i + 1) + (d.ok ? ' [OK] ' : ' [FAUX] ') + d.q +
+      (d.ok ? '' : ' — répondu : « ' + d.chosen + ' » ; attendu : « ' + d.correct + ' »')
+    ).join('\n');
+    const payload = {
+      _subject: '[' + groupe + '] ' + nom + ' ' + prenom + ' — ' + titre + ' : ' + score + '/' + qs.length,
+      'Groupe': groupe,
+      'Nom': nom,
+      'Prénom': prenom,
+      'Quiz': titre,
+      'Score': score + ' / ' + qs.length,
+      'Date': new Date().toLocaleString('fr-FR'),
+      'Détail des réponses': detail
+    };
+    fetch(this.props.endpoint ?? 'https://formspree.io/f/maqgkplg', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(r => {
+      this.setState({ sendState: r.ok ? 'sent' : 'error' });
+    }).catch(() => this.setState({ sendState: 'error' }));
+  }
+
+  restart = () => {
+    this.setState({ step: 'quiz', qs: this.buildQs(), idx: 0, picked: null, score: 0, details: [], sendState: 'idle' });
+  };
+
+  renderVals() {
+    const s = this.state;
+    const titre = this.props.quizTitle ?? 'Quiz';
+    const nbQuestions = (this.props.questions || []).length;
+    const q = s.qs[s.idx];
+    const answered = s.picked !== null;
+
+    const baseBtn = 'font-family: Nunito Sans, sans-serif; font-size: 15.5px; font-weight: 600; line-height: 1.45; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 13px 18px; border-radius: 10px; cursor: pointer; transition: background 0.15s;';
+    const displayChoices = q ? q.choices.map((label, i) => {
+      let style = baseBtn + ' background: #FFFFFF; border: 1.5px solid #D8CFBA; color: #2E3F50;';
+      let hoverStyle = 'background: #F4EFE2; border-color: #C9BC9E;';
+      let mark = '';
+      if (answered) {
+        hoverStyle = '';
+        if (i === q.correctIndex) {
+          style = baseBtn + ' background: #EAF2E4; border: 1.5px solid #6F9B5E; color: #2E4A26; cursor: default;';
+          mark = '✔';
+        } else if (i === s.picked) {
+          style = baseBtn + ' background: #F7E7E3; border: 1.5px solid #C4746B; color: #7A2E27; cursor: default;';
+          mark = '✘';
+        } else {
+          style = baseBtn + ' background: #FFFFFF; border: 1.5px solid #E3DCC9; color: #9AA3AD; cursor: default;';
+        }
+      }
+      return { label, style, hoverStyle, mark, onPick: () => this.pick(i) };
+    }) : [];
+
+    const pct = Math.round((s.score / Math.max(1, s.qs.length)) * 100);
+    let doneMessage = '';
+    if (s.step === 'done') {
+      if (pct === 100) doneMessage = 'Sans faute. Le chapitre est parfaitement acquis.';
+      else if (pct >= 80) doneMessage = 'Très bon résultat. Relisez simplement les points signalés ci-dessous.';
+      else if (pct >= 60) doneMessage = 'L\'essentiel est en place, mais quelques notions méritent une relecture du cours.';
+      else if (pct >= 40) doneMessage = 'Résultat fragile : reprenez la page de cours avant de retenter le quiz.';
+      else doneMessage = 'Le chapitre n\'est pas encore acquis. Relisez le cours puis recommencez le quiz.';
+    }
+
+    const missedList = s.details.filter(d => !d.ok).map(d => ({ q: d.q, correct: d.correct }));
+
+    let sendMsg = '';
+    if (s.sendState === 'sending') sendMsg = 'Envoi des résultats en cours…';
+    else if (s.sendState === 'sent') sendMsg = '✔ Résultats transmis au formateur.';
+    else if (s.sendState === 'error') sendMsg = '⚠ Les résultats n\'ont pas pu être transmis (connexion ?). Votre score reste affiché ci-dessus.';
+
+    return {
+      titre, nbQuestions,
+      showIntro: s.step === 'intro',
+      showQuiz: s.step === 'quiz',
+      showDone: s.step === 'done',
+      nom: s.nom, prenom: s.prenom, groupe: s.groupe, introError: s.introError,
+      onNom: e => this.setState({ nom: e.target.value }),
+      onPrenom: e => this.setState({ prenom: e.target.value }),
+      onGroupe: e => this.setState({ groupe: e.target.value }),
+      onStart: this.start,
+      progressText: 'Question ' + (s.idx + 1) + ' / ' + s.qs.length,
+      progressPct: Math.round(((s.idx + (answered ? 1 : 0)) / Math.max(1, s.qs.length)) * 100) + '%',
+      scoreLive: s.score + ' pt' + (s.score > 1 ? 's' : ''),
+      questionText: q ? q.q : '',
+      displayChoices,
+      showExplain: answered,
+      verdict: answered ? (s.picked === q.correctIndex ? 'Exact.' : 'Inexact.') : '',
+      explainText: answered ? (q.explain || '') : '',
+      onNext: this.next,
+      nextLabel: s.idx + 1 < s.qs.length ? 'Question suivante' : 'Voir mon résultat',
+      scoreText: s.score + '/' + s.qs.length,
+      doneMessage,
+      hasMissed: s.step === 'done' && missedList.length > 0,
+      missedList,
+      sendMsg,
+      onRestart: this.restart
+    };
+  }
+}
+</script>
+</body>
+</html>
